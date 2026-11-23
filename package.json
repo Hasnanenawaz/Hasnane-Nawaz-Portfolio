@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/yoga-for-check.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "yoga:check": "node scripts/yoga-for-check.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -1,0 +1,124 @@
+/* Yoga For Cure brand: forest green, warm cream, terracotta accent. Poppins headings, Inter body. */
+.page {
+  --green: #1a4731;
+  --green-soft: #2d5a3d;
+  --cream: #faf6ee;
+  --cream-deep: #f1e9da;
+  --coral: #c96f4f;
+  --ink: #23302a;
+  --muted: #5d6b63;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.7;
+  padding: clamp(132px, 14vw, 170px) 1.25rem 4rem;
+}
+.article { max-width: 760px; margin: 0 auto; }
+.article p { margin: 0 0 1rem; }
+.article a { color: var(--green); }
+
+.draftBanner {
+  max-width: 760px; margin: 0 auto 1.5rem; padding: 0.75rem 1rem;
+  background: #fff3cd; border: 1px solid #e0c36a; border-radius: 8px; font-size: 0.9rem;
+}
+
+.breadcrumb { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+.breadcrumb a { color: var(--muted); text-decoration: none; }
+.breadcrumb span { margin: 0 0.25rem; }
+
+.header { margin-bottom: 1.75rem; }
+.h1 {
+  font-family: Poppins, Inter, sans-serif; font-weight: 700; color: var(--green);
+  font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.15; margin: 0 0 0.75rem;
+}
+.audience { font-size: 1.15rem; color: var(--green-soft); margin: 0 0 0.75rem; }
+.byline { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.hero { width: 100%; border-radius: 14px; margin-bottom: 1.75rem; }
+.lead { font-size: 1.08rem; }
+
+.summary {
+  background: #fff; border: 1px solid var(--cream-deep); border-left: 4px solid var(--coral);
+  border-radius: 10px; padding: 1.1rem 1.4rem; margin: 2rem 0;
+}
+.summaryTitle { font-family: Poppins, Inter, sans-serif; font-weight: 600; margin: 0 0 0.4rem !important; color: var(--green); }
+.summary ul { margin: 0; padding-left: 1.1rem; list-style: disc; }
+.summary a { text-decoration: none; }
+
+.section { margin: 2.75rem 0; }
+.h2 {
+  font-family: Poppins, Inter, sans-serif; font-weight: 700; color: var(--green);
+  font-size: 1.6rem; line-height: 1.25; margin: 0 0 1rem;
+}
+.h3 { font-family: Poppins, Inter, sans-serif; font-weight: 600; font-size: 1.15rem; margin: 0; color: var(--green); }
+.muted { color: var(--muted); }
+
+.poses { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+.pose { background: #fff; border-radius: 12px; padding: 1.25rem 1.4rem; border: 1px solid var(--cream-deep); }
+.poseHead { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem; }
+.poseNum {
+  flex: 0 0 2rem; height: 2rem; border-radius: 50%; background: var(--green); color: #fff;
+  display: grid; place-items: center; font-weight: 600; font-size: 0.9rem;
+}
+.sanskrit { font-style: italic; color: var(--muted); font-size: 0.9rem; margin: 0 !important; }
+.hold {
+  margin-left: auto; background: var(--cream); color: var(--green); font-size: 0.8rem;
+  padding: 0.25rem 0.65rem; border-radius: 999px; white-space: nowrap;
+}
+.poseImg { width: 100%; border-radius: 10px; margin-bottom: 0.75rem; }
+.mod { color: var(--muted); font-size: 0.95rem; }
+
+.avoid, .list { padding-left: 1.2rem; margin: 0; list-style: disc; }
+.avoid li, .list li { margin-bottom: 0.6rem; }
+
+.routine { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--coral); }
+.routine li { display: flex; gap: 1rem; padding: 0.55rem 0 0.55rem 1.1rem; position: relative; }
+.routine li::before {
+  content: ""; position: absolute; left: -6px; top: 1.05rem; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--coral);
+}
+.minutes { flex: 0 0 3.5rem; font-weight: 600; color: var(--green); }
+
+.founder {
+  background: var(--green); color: var(--cream); border-radius: 14px; padding: 1.6rem 1.8rem; margin: 2.75rem 0;
+}
+.founderLabel { font-family: Poppins, Inter, sans-serif; font-weight: 600; color: #f3c9b5; margin: 0 0 0.5rem !important; }
+.founder blockquote { margin: 0; font-size: 1.08rem; }
+.todo { background: #fff3cd; color: #5a4500; padding: 0.75rem 1rem; border-radius: 8px; }
+
+.doctor { background: #fff; border: 1px solid #ecd2c6; border-radius: 12px; padding: 1.3rem 1.5rem; }
+
+.cta { background: var(--cream-deep); border-radius: 14px; padding: 1.75rem; text-align: center; margin: 2.75rem 0; }
+.ctaTitle { font-family: Poppins, Inter, sans-serif; color: var(--green); font-size: 1.4rem; margin: 0 0 0.6rem; }
+.ctaButton {
+  display: inline-block; background: var(--coral); color: #fff !important; text-decoration: none;
+  padding: 0.8rem 1.6rem; border-radius: 999px; font-weight: 600; margin-top: 0.4rem;
+}
+
+.faq { border-bottom: 1px solid var(--cream-deep); padding: 0.9rem 0; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--green); display: list-item; }
+.faq p { margin: 0.6rem 0 0 !important; }
+
+.related { padding-left: 1.2rem; list-style: disc; }
+.sources { font-size: 0.85rem; color: var(--muted); margin-top: 2rem; }
+.sources ul { padding-left: 1.1rem; list-style: disc; }
+.sourcesTitle { font-weight: 600; margin-bottom: 0.3rem !important; }
+.disclaimer {
+  font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--cream-deep); padding-top: 1rem; margin-top: 2rem !important;
+}
+
+.hubGrid { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.hubCard a {
+  display: flex; flex-direction: column; gap: 0.4rem; height: 100%; background: #fff; border: 1px solid var(--cream-deep);
+  border-radius: 12px; padding: 1.2rem; text-decoration: none; color: var(--ink);
+}
+.hubTitle { font-family: Poppins, Inter, sans-serif; font-weight: 600; color: var(--green); }
+.hubAudience { font-size: 0.9rem; color: var(--muted); }
+.badge {
+  align-self: flex-start; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em;
+  background: #fff3cd; padding: 0.15rem 0.5rem; border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .poseHead { flex-wrap: wrap; }
+  .hold { margin-left: 2.85rem; }
+}

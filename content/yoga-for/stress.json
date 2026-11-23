@@ -1,0 +1,143 @@
+{
+  "slug": "stress",
+  "status": "review",
+  "title": "Yoga for Stress",
+  "metaTitle": "Yoga for Stress: Breathing and Poses to Calm a Busy Mind",
+  "metaDescription": "Simple yoga breathing and grounding poses to bring your stress level down during a busy workday or after it, plus a 12-minute reset you can do anywhere.",
+  "primaryKeyword": "yoga for stress",
+  "audience": "For working adults who feel constantly switched on, tense, short-tempered or mentally tired by the end of the day.",
+  "intro": [
+    "Stress is not only in your head. It shows up as tight shoulders, a clenched jaw, shallow breathing, a stomach that feels unsettled and a mind that will not stop planning. Over weeks and months, that constant state of alert drains your energy and patience.",
+    "Yoga is useful for stress because it works from the body upward. You do not have to argue with your thoughts or force yourself to feel calm. Instead, you change the breath and the body, and the mind follows. A 2020 review of 12 studies on healthy adults found that yoga lowered perceived stress in every study included.",
+    "This guide focuses on practices that fit into a real working life: a few minutes of breathing between meetings, grounding poses you can do in office clothes, and a short reset routine for the evening."
+  ],
+  "understanding": [
+    "When you face pressure, your body releases stress hormones such as adrenaline and cortisol. Your heart beats faster, your breathing moves up into the chest, and your muscles get ready to act. This response is helpful for a short burst. The trouble starts when deadlines, notifications and worries keep it switched on all day, with no clear signal that the danger has passed.",
+    "Your breath is the bridge between the automatic stress response and what you can control. Fast, high chest breathing tells the brain you are under threat. Slow, low breathing with a gentle, longer exhale tells it you are safe. Even a few minutes of this can change how you feel.",
+    "Movement also matters. Stress hormones prepare the body to move, so standing poses that use the legs give that energy somewhere to go. Pairing a little effort with steady breathing teaches the body that it can work hard and still stay calm, which is a skill you can carry into a difficult meeting or conversation."
+  ],
+  "poses": [
+    {
+      "name": "Box Breathing",
+      "howTo": "Sit upright with feet flat. Breathe in through the nose for 4 counts, pause gently for 4, breathe out for 4, pause for 4. Repeat. If pausing feels uncomfortable, skip the pauses and simply keep the breath even.",
+      "whyItHelps": "Box breathing gives the mind an exact pattern to follow, which interrupts the loop of stressful thoughts. It steadies the breath quickly and can be done at your desk, in a cab or before a presentation without anyone noticing.",
+      "hold": "6 to 8 rounds",
+      "modification": "Use a count of 3 instead of 4. People with high blood pressure or who are pregnant should skip the pauses."
+    },
+    {
+      "name": "Humming Bee Breath",
+      "sanskrit": "Bhramari",
+      "howTo": "Sit comfortably and close your eyes. Breathe in through the nose. As you breathe out, make a low, steady humming sound with the lips closed, like a bee. Feel the sound vibrate in your face and head.",
+      "whyItHelps": "The long, humming exhale naturally slows the breath, and the vibration gives an anxious mind something soothing to focus on. Many people find it quiets mental chatter within a minute, which makes it useful when you feel overwhelmed.",
+      "hold": "5 to 7 rounds",
+      "modification": "Hum softly if you are in a shared space, or simply breathe out slowly through the nose with the mouth closed."
+    },
+    {
+      "name": "Alternate Nostril Breathing",
+      "sanskrit": "Nadi Shodhana",
+      "howTo": "Rest your left hand in your lap. With the right thumb close the right nostril and breathe in through the left. Close the left nostril with the ring finger, open the right and breathe out. Breathe in through the right, close it, and breathe out through the left. That is one round.",
+      "whyItHelps": "This practice needs just enough concentration to pull attention away from worries, while the slow, balanced rhythm calms the body. It is a good choice when you feel scattered and need to think clearly again.",
+      "hold": "5 to 10 rounds",
+      "modification": "If your nose is blocked, imagine the breath moving through each side instead of using the fingers."
+    },
+    {
+      "name": "Ragdoll Forward Fold",
+      "sanskrit": "Uttanasana (variation)",
+      "howTo": "Stand with feet hip-width apart and knees well bent. Fold forward and let your upper body hang. Hold opposite elbows and let your head be heavy. Sway gently. Come up slowly, rolling up one section of the spine at a time.",
+      "whyItHelps": "Hanging forward lets the neck, shoulders and upper back release the tension that builds up from stress. Letting the head drop is a physical way of letting go of control, and the slow roll back up helps you return feeling steadier.",
+      "hold": "5 to 8 breaths",
+      "modification": "Rest your hands on a desk or chair seat instead of folding all the way. Skip this if you have high blood pressure or feel dizzy."
+    },
+    {
+      "name": "Warrior II",
+      "sanskrit": "Virabhadrasana II",
+      "howTo": "Step your feet wide apart. Turn the right foot out and bend the right knee over the ankle. Stretch the arms out at shoulder height and look over the right hand. Keep breathing slowly. Switch sides.",
+      "whyItHelps": "Stress hormones prepare the body for action. Warrior II gives that energy a healthy outlet by working the big leg muscles, while slow breathing in a strong pose builds the feeling of being steady under pressure.",
+      "hold": "5 breaths each side",
+      "modification": "Shorten the stance and bend the front knee less, or rest the hands on the hips."
+    },
+    {
+      "name": "Tree Pose",
+      "sanskrit": "Vrikshasana",
+      "howTo": "Stand tall and shift your weight into the left foot. Place the right foot on the inner left ankle, calf or thigh, never on the knee. Bring hands to the chest or overhead. Fix your eyes on one still point. Switch sides.",
+      "whyItHelps": "Balancing demands your full attention in the present moment, so there is no space left to replay the meeting or plan tomorrow. It is a quick way to break out of a stressful thought loop and feel grounded.",
+      "hold": "5 to 8 breaths each side",
+      "modification": "Keep the toes of the lifted foot on the floor like a kickstand, or hold a wall or chair."
+    },
+    {
+      "name": "Resting Body Scan",
+      "sanskrit": "Savasana",
+      "howTo": "Lie on your back with a pillow under your knees, arms by your sides, palms up. Close your eyes. Notice the breath without changing it. Then relax each part of the body in turn, from feet to face, especially the jaw, eyes and forehead.",
+      "whyItHelps": "Most of us never fully stop during a stressful day. A few minutes of complete stillness gives the nervous system a clear signal that it can switch out of alert mode. Softening the jaw and face often releases tension you did not know you were holding.",
+      "hold": "3 to 5 minutes",
+      "modification": "Sit back in a chair with eyes closed if you cannot lie down at work."
+    }
+  ],
+  "avoid": [
+    {
+      "item": "Forcing or holding the breath",
+      "reason": "Long breath holds or straining to breathe deeper can make anxiety feel worse. The breath should always feel easy. If a practice makes you lightheaded or uneasy, stop and breathe normally."
+    },
+    {
+      "item": "Turning yoga into another performance",
+      "reason": "Pushing for deeper poses or comparing yourself to others adds stress instead of reducing it. On hard days, a gentle practice is the right practice."
+    },
+    {
+      "item": "Fast, intense flows when you are already exhausted",
+      "reason": "If you are burnt out and sleeping badly, a hard power yoga class can drain you further. Choose slower, restful practices until your energy returns."
+    }
+  ],
+  "routine": {
+    "title": "A 12-minute reset for the end of the workday",
+    "totalMinutes": 12,
+    "steps": [
+      { "minutes": 2, "practice": "Sit upright, close the laptop and do Box Breathing." },
+      { "minutes": 2, "practice": "Stand up for Ragdoll Forward Fold, then roll up slowly." },
+      { "minutes": 2, "practice": "Warrior II, holding each side for five slow breaths." },
+      { "minutes": 2, "practice": "Tree Pose on each side, eyes fixed on one point." },
+      { "minutes": 1, "practice": "Sit down and do Humming Bee Breath." },
+      { "minutes": 3, "practice": "Resting Body Scan, lying down or in a chair." }
+    ]
+  },
+  "lifestyle": [
+    "Create a clear end to your workday, such as closing the laptop, changing clothes or a short walk. Your body needs a signal that work is over.",
+    "Use one minute of slow breathing before meetings, calls or difficult emails. Small resets during the day prevent stress from building up.",
+    "Protect your sleep. Stress and poor sleep feed each other, so a steady bedtime makes every other effort work better.",
+    "Talk to someone you trust. Yoga supports you, but sharing the load with friends, family or a counsellor matters too."
+  ],
+  "checkWithDoctor": [
+    "You feel anxious, low or hopeless most days for more than two weeks.",
+    "You have panic attacks, chest pain, a racing heart or breathlessness. Get these checked by a doctor to rule out other causes.",
+    "Stress is affecting your sleep, appetite or ability to work for several weeks.",
+    "You have thoughts of harming yourself. Please contact a doctor, a crisis helpline or someone you trust right away."
+  ],
+  "founderNote": "TODO: Neha, write 3 to 5 sentences in your own words. Ideas: what you notice in corporate teams during stressful seasons, the one breathing practice students keep coming back to, or a moment when a student told you the practice changed their week.",
+  "faqs": [
+    {
+      "q": "Which yoga is best for stress?",
+      "a": "Gentle styles that include slow breathing and relaxation, such as Hatha, restorative or Yin yoga, tend to be most helpful for stress. The breathing and rest parts matter as much as the poses."
+    },
+    {
+      "q": "Can I do yoga for stress at my desk?",
+      "a": "Yes. Box Breathing, Humming Bee Breath and Alternate Nostril Breathing can all be done sitting at your desk. Even two minutes between tasks can help."
+    },
+    {
+      "q": "How quickly does yoga reduce stress?",
+      "a": "Slow breathing can make you feel calmer within minutes. Longer-lasting changes, such as feeling less reactive and sleeping better, usually build over a few weeks of regular practice."
+    },
+    {
+      "q": "Can yoga replace therapy or medication for anxiety?",
+      "a": "No. Yoga can support everyday stress and may help alongside other care, but it is not a replacement for professional help for anxiety disorders or depression. Never stop prescribed medicine without speaking to your doctor."
+    },
+    {
+      "q": "Is it better to do yoga for stress in the morning or evening?",
+      "a": "Both work. A morning practice can help you start the day steadier, and an evening practice helps you switch off. Choose the time you can keep up most consistently."
+    }
+  ],
+  "related": ["better-sleep", "neck-and-shoulder-pain", "high-blood-pressure"],
+  "sources": [
+    { "label": "NCCIH: Yoga, Effectiveness and Safety", "url": "https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety" },
+    { "label": "NCCIH: Mind and Body Approaches for Stress and Anxiety, What the Science Says", "url": "https://www.nccih.nih.gov/health/providers/digest/mind-and-body-approaches-for-stress-science" }
+  ],
+  "author": "Neha"
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "high-blood-pressure",
+  "status": "review",
+  "title": "Yoga for High Blood Pressure",
+  "metaTitle": "Yoga for High Blood Pressure: Safe Poses and What to Avoid",
+  "metaDescription": "Safe, gentle yoga for people with high blood pressure: which poses and breathing practices help, which to avoid, and how to practise alongside your treatment.",
+  "primaryKeyword": "yoga for high blood pressure",
+  "audience": "For adults with high or borderline high blood pressure who want to add a safe, gentle yoga practice alongside the care their doctor recommends.",
+  "intro": [
+    "High blood pressure often has no symptoms, which is why it is easy to ignore. Over time, though, it puts extra strain on the heart, blood vessels and kidneys. Doctors usually recommend lifestyle changes such as more activity, less salt and better stress management, often along with medicine.",
+    "Yoga fits well into that picture. A 2019 review in Mayo Clinic Proceedings found that yoga can lower blood pressure, with the biggest benefits when the practice included breathing techniques and relaxation, not only physical poses. The International Society of Hypertension also lists yoga among helpful forms of physical activity.",
+    "There is one important difference from other guides on this site. With high blood pressure, how you practise matters as much as what you practise. Some common poses and breathing styles are not suitable, so please read the avoid section carefully, and keep taking any medicine your doctor has prescribed."
+  ],
+  "understanding": [
+    "Blood pressure is the force of blood pushing against the walls of your arteries. It goes up and down naturally through the day, rising with effort, excitement and stress and falling with rest. High blood pressure means it stays raised even when you are calm.",
+    "Long-term stress is one of the factors that can keep blood pressure high. When the body stays in alert mode, the heart pumps harder and blood vessels narrow. Slow breathing and deep relaxation help the body shift into rest mode, where vessels can relax and the heart rate settles. This is likely one reason the breathing and relaxation parts of yoga seem to matter so much.",
+    "Gentle movement also helps by keeping blood vessels flexible and supporting a healthy weight. The key is to stay in moderate effort: you should be able to breathe smoothly through the nose the whole time. Straining, holding the breath, or putting the head below the heart for long periods can briefly push blood pressure up, which is why those are avoided."
+  ],
+  "poses": [
+    {
+      "name": "Slow Nose Breathing, No Holding",
+      "howTo": "Sit upright on a chair or cushion. Breathe in gently through the nose for about 4 counts and out through the nose for about 6 counts. Keep it smooth and relaxed. Do not hold the breath at any point.",
+      "whyItHelps": "Research on yoga and blood pressure points to breathing as one of the most useful parts. Slow, unforced breathing with a soft exhale helps the body move into rest mode, which allows blood vessels to relax. Avoiding breath holds keeps it safe.",
+      "hold": "5 minutes",
+      "modification": "Shorten the counts to 3 in and 4 out if longer feels like a strain."
+    },
+    {
+      "name": "Mountain Pose with Arm Raises",
+      "sanskrit": "Tadasana with Urdhva Hastasana",
+      "howTo": "Stand with feet hip-width apart. Breathe in and slowly raise the arms out to the sides and up. Breathe out and lower them. Move with the breath, never faster. Keep the shoulders soft.",
+      "whyItHelps": "Linking a simple movement to slow breathing warms up the body gently without raising effort too much. It keeps the head well above the heart and helps you practise moving while breathing smoothly, which is the foundation of a safe practice for blood pressure.",
+      "hold": "8 slow rounds",
+      "modification": "Do it sitting on a chair, or raise the arms only to shoulder height."
+    },
+    {
+      "name": "Supported Warrior II",
+      "sanskrit": "Virabhadrasana II (gentle)",
+      "howTo": "Stand with a chair beside you for support. Step the feet apart, turn the front foot out and bend the front knee slightly. Rest one hand on the chair and stretch the other arm out. Breathe through the nose. Switch sides.",
+      "whyItHelps": "Moderate strength work in the legs supports healthy circulation and fitness, both helpful for blood pressure. Holding a hand on a chair and keeping the knee bend small keeps the effort moderate, so you can breathe calmly without straining.",
+      "hold": "4 to 5 breaths each side",
+      "modification": "Keep both hands on the chair, or skip the arm stretch and rest hands on the hips."
+    },
+    {
+      "name": "Seated Bound Angle",
+      "sanskrit": "Baddha Konasana",
+      "howTo": "Sit on a folded blanket with the soles of your feet together and knees open, supported by cushions if needed. Sit tall, hold your ankles, and stay upright rather than folding forward.",
+      "whyItHelps": "This upright seated pose gently opens the hips and is a calm, steady position for breathing practice. It keeps the head above the heart, so there is no rise in pressure, and many people find it settling after standing work.",
+      "hold": "1 to 2 minutes",
+      "modification": "Sit against a wall for back support, or straighten the legs if the hips are tight."
+    },
+    {
+      "name": "Reclined Leg Stretch with a Strap",
+      "sanskrit": "Supta Padangusthasana",
+      "howTo": "Lie on your back with a folded blanket under your head. Loop a strap or belt around one foot and raise the leg toward the ceiling, keeping a slight bend in the knee. Keep the other leg bent with the foot on the floor. Switch sides.",
+      "whyItHelps": "This pose stretches the back of the legs while the body is fully supported and the head stays level. It allows you to improve flexibility without straining or holding the breath, and it is far safer than standing forward folds where the head drops low.",
+      "hold": "5 to 8 breaths each side",
+      "modification": "Keep the lifted leg lower, at any height that feels easy."
+    },
+    {
+      "name": "Supported Relaxation",
+      "sanskrit": "Savasana (head raised)",
+      "howTo": "Lie on your back with a folded blanket under your head so it is slightly higher than your chest, and a pillow under your knees. Close your eyes. Let the breath be natural and allow the whole body to grow heavy. Stay for at least five minutes.",
+      "whyItHelps": "Deep relaxation is one of the most valuable parts of yoga for blood pressure. A few minutes of complete rest gives the nervous system time to shift fully into rest mode. Raising the head slightly keeps it comfortable and safe.",
+      "hold": "5 to 10 minutes",
+      "modification": "Rest in a reclining chair if getting down to the floor is difficult."
+    }
+  ],
+  "avoid": [
+    {
+      "item": "Inversions such as Headstand, Shoulder Stand and Plough",
+      "reason": "Poses that put the heart above the head raise pressure in the head and chest. Harvard Health advises people with high blood pressure to be cautious with inversions. Skip them unless your doctor has cleared you."
+    },
+    {
+      "item": "Holding the breath or forceful breathing",
+      "reason": "Breath retention (Kumbhaka), Kapalabhati and Bhastrika can cause sudden changes in blood pressure. Stick to slow, smooth breathing through the nose."
+    },
+    {
+      "item": "Long standing forward folds and Downward Dog",
+      "reason": "Hanging the head below the heart for long holds can raise pressure. Keep forward bends seated or supported, and keep any Downward Dog very short."
+    },
+    {
+      "item": "Straining in strong poses or hot rooms",
+      "reason": "Gripping, grunting or holding difficult poses until you shake raises blood pressure. Hot yoga adds extra strain on the heart. Choose a moderate, cool practice."
+    },
+    {
+      "item": "Standing up quickly after lying down",
+      "reason": "Some blood pressure medicines can make you dizzy when you stand suddenly. Roll to your side, sit for a few breaths, then stand slowly."
+    }
+  ],
+  "routine": {
+    "title": "A 20-minute gentle routine for blood pressure",
+    "totalMinutes": 20,
+    "steps": [
+      { "minutes": 5, "practice": "Sit comfortably for Slow Nose Breathing with no holding." },
+      { "minutes": 2, "practice": "Mountain Pose with Arm Raises, moving with the breath." },
+      { "minutes": 2, "practice": "Supported Warrior II with a chair, on each side." },
+      { "minutes": 2, "practice": "Seated Bound Angle, sitting tall and breathing smoothly." },
+      { "minutes": 3, "practice": "Reclined Leg Stretch with a strap on each side." },
+      { "minutes": 6, "practice": "Supported Relaxation with the head slightly raised, then roll to the side and sit up slowly." }
+    ]
+  },
+  "lifestyle": [
+    "Keep taking your blood pressure medicine exactly as prescribed. Yoga works alongside your treatment, not in place of it.",
+    "Check your blood pressure at home now and then and note the readings. It helps you and your doctor see how your lifestyle changes are working.",
+    "Reduce salt, especially from packaged and restaurant food, and add more vegetables, fruit and whole grains.",
+    "Aim for some activity on most days, such as a brisk walk. Yoga and walking together make a good weekly plan."
+  ],
+  "checkWithDoctor": [
+    "Before starting any new exercise routine if you have high blood pressure, especially if it is not yet under control.",
+    "Your readings are 180/120 or higher. Seek medical help straight away, especially with chest pain, breathlessness, severe headache or vision changes.",
+    "You feel dizzy, lightheaded or faint during or after practice.",
+    "You have heart disease, kidney disease, glaucoma or have had a stroke.",
+    "Your doctor has recently changed your medicine, or you are thinking about reducing it."
+  ],
+  "founderNote": "TODO: Neha, write 3 to 5 sentences in your own words. Ideas: how you adapt classes for students with blood pressure concerns, the breathing practice you start them with, or how you check in with them during class.",
+  "faqs": [
+    {
+      "q": "Can yoga lower blood pressure?",
+      "a": "Research suggests regular yoga can lower blood pressure modestly, with the best results when the practice includes slow breathing and relaxation as well as poses. It works best as part of an overall plan with your doctor."
+    },
+    {
+      "q": "Can I stop my blood pressure medicine if I do yoga?",
+      "a": "No. Never stop or change your medicine on your own. If your readings improve over time, your doctor can decide whether your treatment needs adjusting."
+    },
+    {
+      "q": "Which yoga poses should I avoid with high blood pressure?",
+      "a": "Avoid inversions like Headstand and Shoulder Stand, long holds with the head below the heart, breath retention, fast breathing practices like Kapalabhati, and straining in difficult poses."
+    },
+    {
+      "q": "How often should I practise?",
+      "a": "Studies showing benefits often involved practice several times a week over a few months. Aim for 20 to 30 minutes on most days, at a gentle and steady pace."
+    },
+    {
+      "q": "Is Anulom Vilom safe for high blood pressure?",
+      "a": "Gentle alternate nostril breathing without breath holding is generally considered suitable. Avoid versions with long breath retention, and stop if you feel dizzy."
+    }
+  ],
+  "related": ["stress", "better-sleep"],
+  "sources": [
+    { "label": "Wu et al. 2019, Mayo Clinic Proceedings: Yoga as antihypertensive lifestyle therapy, a systematic review and meta-analysis", "url": "https://pubmed.ncbi.nlm.nih.gov/30792067/" },
+    { "label": "Harvard Health: Yoga and high blood pressure", "url": "https://www.health.harvard.edu/heart-health/yoga-and-high-blood-pressure" },
+    { "label": "PLOS One 2025: A systematic review and meta-analysis of yoga for arterial hypertension", "url": "https://doi.org/10.1371/journal.pone.0323268" }
+  ],
+  "author": "Neha"
+}
