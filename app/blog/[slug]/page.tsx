@@ -216,9 +216,9 @@ export default async function BlogPostPage({ params }: PageProps) {
               </div>
             </header>
 
-            {!builderPost && blog.cover_image && (
+            {blog.cover_image && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img className="post-cover" src={blog.cover_image} alt={blog.title} />
+              <img className="post-cover" src={blog.cover_image} alt={heading} />
             )}
 
             {/* Builder HTML carries its own header too; it is hidden on this page in favour of the one above */}
