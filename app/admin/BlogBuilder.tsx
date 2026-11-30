@@ -1,27 +1,6 @@
 'use client'
 import { useState, useRef, type ReactNode } from 'react'
-
-// ─── Types ────────────────────────────────────────────────────────────────────
-interface StatItem { fig: string; lab: string }
-type BlockType = 'heading' | 'text' | 'statstrip' | 'bigstat' | 'compare' | 'local' | 'quote' | 'cta'
-
-interface Block {
-  id: string; type: BlockType
-  kicker?: string; text?: string
-  body?: string; lead?: boolean
-  items?: StatItem[]
-  fig?: string; lab?: string
-  title?: string; sub?: string
-  aLabel?: string; aValue?: number; bLabel?: string; bValue?: number
-  head?: string; queries?: string[]; near?: string
-  eyebrow?: string; heading?: string; btn?: string
-}
-
-interface Meta {
-  category: string; date: string; read: string
-  title: string; stand: string; author: string; role: string; contents: boolean
-  answer?: string; sources?: string
-}
+import { parseBuilderState, type Block, type BlockType, type Meta } from '@/lib/blog-builder-state'
 
 export type BlogFormData = {
   title: string; excerpt: string; content: string; cover_image: string
@@ -110,16 +89,6 @@ function buildArticleHTML(meta: Meta, blocks: Block[]): string {
 
 function buildArticleHTMLWithState(meta: Meta, blocks: Block[]): string {
   return buildArticleHTML(meta, blocks) + `\n<!-- builder-state:${JSON.stringify({ meta, blocks })} -->`
-}
-
-function parseBuilderState(html: string): { meta: Meta; blocks: Block[] } | null {
-  const marker = '<!-- builder-state:'
-  const idx = html.lastIndexOf(marker)
-  if (idx === -1) return null
-  const start = idx + marker.length
-  const end = html.lastIndexOf(' -->')
-  if (end === -1 || end <= start) return null
-  try { return JSON.parse(html.slice(start, end)) } catch { return null }
 }
 
 // ─── Preview CSS (self-contained for iframe) ──────────────────────────────────

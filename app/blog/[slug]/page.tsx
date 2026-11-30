@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { siteConfig } from '@/lib/site-config'
+import { parseBuilderState } from '@/lib/blog-builder-state'
 
 export const revalidate = 60
 
@@ -132,7 +133,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       '@type': 'Person',
       '@id': `${siteConfig.url}/#person`,
       name: 'Hasnane Nawaz',
-      url: siteConfig.url,
+      url: `${siteConfig.url}/about`,
     },
     publisher: {
       '@type': 'Person',
@@ -157,6 +158,14 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   const builderPost = !!(blog.content && isBuilderHTML(blog.content))
+  const builderMeta = builderPost && blog.content ? parseBuilderState(blog.content)?.meta : undefined
+  const author = builderMeta?.author?.trim() || 'Hasnane'
+  const isSiteAuthor = author.toLowerCase().startsWith('hasnane')
+  const authorRole = builderMeta?.role?.trim() || 'Social Media Marketer'
+  const category = builderMeta?.category?.trim() || 'Article'
+  const readTime = builderMeta?.read?.trim() || `${Math.max(1, Math.round((wordCount ?? 0) / 200))} min read`
+  const heading = builderMeta?.title?.trim() || blog.title
+  const standfirst = builderMeta?.stand?.trim() || blog.excerpt
 
   return (
     <>
@@ -171,35 +180,52 @@ export default async function BlogPostPage({ params }: PageProps) {
       <main className="post">
         <div className="wrap post-wrap">
 
-          {/* Back link */}
-          <Link href="/blog" className="blog-back">
-            ← All posts
-          </Link>
+          <article>
+            <header className="post-head-public">
+              <nav className="post-crumbs" aria-label="Breadcrumb">
+                <Link href="/">Home</Link>
+                <span aria-hidden="true">›</span>
+                <Link href="/blog">Blog</Link>
+                <span aria-hidden="true">›</span>
+                <span aria-current="page">{heading}</span>
+              </nav>
 
-          {builderPost ? (
-            /* Builder HTML — already contains its own header, title, byline, content */
+              <span className="post-pill">{category}</span>
+
+              <h1 className="post-title">{heading}</h1>
+
+              {standfirst && <p className="post-stand">{standfirst}</p>}
+
+              <div className="post-byline">
+                {isSiteAuthor ? (
+                  <Link href="/about" className="pb-photo" aria-label="About Hasnane Nawaz">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/hasnane.png" alt="" />
+                  </Link>
+                ) : (
+                  <span className="pb-photo pb-initial" aria-hidden="true">{author[0]?.toUpperCase()}</span>
+                )}
+                <div>
+                  <p className="pb-who">
+                    <b>By {isSiteAuthor ? <Link href="/about">{author}</Link> : author}</b> · {authorRole}
+                  </p>
+                  <p className="pb-meta">
+                    Published <time dateTime={blog.created_at}>{formatDate(blog.created_at)}</time> · {readTime}
+                  </p>
+                </div>
+              </div>
+            </header>
+
+            {!builderPost && blog.cover_image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="post-cover" src={blog.cover_image} alt={blog.title} />
+            )}
+
+            {/* Builder HTML carries its own header too; it is hidden on this page in favour of the one above */}
             <div className="post-body">
               {blog.content ? renderContent(blog.content) : null}
             </div>
-          ) : (
-            /* Plain text post */
-            <article>
-              <p className="post-date">{formatDate(blog.created_at)}</p>
-
-              <h1 className="post-title">{blog.title}</h1>
-
-              {blog.cover_image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img className="post-cover" src={blog.cover_image} alt={blog.title} />
-              )}
-
-              {blog.excerpt && <p className="post-excerpt">{blog.excerpt}</p>}
-
-              <div className="post-body">
-                {blog.content ? renderContent(blog.content) : null}
-              </div>
-            </article>
-          )}
+          </article>
 
           {/* Footer nav */}
           <div className="post-foot">
