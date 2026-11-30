@@ -58,7 +58,7 @@ export default function AboutPage() {
           <div className="wrap ab-hero-grid">
             <div className="ab-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hasnane.png" alt="Hasnane Nawaz" />
+              <img src="/hasnane-portrait.jpg" alt="Hasnane Nawaz" />
             </div>
             <div>
               <span className="label ember bare">Social media marketer</span>

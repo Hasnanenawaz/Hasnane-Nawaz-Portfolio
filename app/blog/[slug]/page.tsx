@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {isSiteAuthor ? (
                   <Link href="/about" className="pb-photo" aria-label="About Hasnane Nawaz">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/hasnane.png" alt="" />
+                    <img src="/hasnane-portrait.jpg" alt="" />
                   </Link>
                 ) : (
                   <span className="pb-photo pb-initial" aria-hidden="true">{author[0]?.toUpperCase()}</span>
