@@ -491,7 +491,7 @@ header.nav.scrolled .nav-inner { background: rgba(23,20,31,.9); }
 .post .hn-article .lead::first-letter, .post .hn-article .statstrip .fig, .post .hn-article .stat-aside .fig, .post .hn-article .ctabox h3 { font-weight: 800; }
 .post .hn-article .pull { font-family: var(--font-serif), Georgia, serif; color: var(--text); border-color: var(--rule); }
 .post .hn-article .avatar { background: var(--ember); color: var(--bg); }
-.post .hn-article .contents, .post .hn-article .thesis, .post .hn-article .localbox { border-radius: 18px; }
+.post .hn-article .contents, .post .hn-article .thesis, .post .hn-article .localbox, .post .hn-article .answerbox { border-radius: 18px; }
 .post .hn-article .contents { display: block; } /* Tailwind's .contents utility sets display: contents */
 .post .hn-article .searchrow { background: var(--bg); }
 .post .hn-article .cell { background: rgba(255,255,255,.08); }
@@ -852,6 +852,26 @@ footer { background: var(--bg-deep); border-top: 1px solid var(--border); paddin
   font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
   background: var(--marigold); color: #241a06; border-radius: 999px; padding: 12px 22px; display: inline-block;
 }
+
+.hn-article .answerbox {
+  background: var(--paper-2); border: 1px solid var(--rule); border-left: 3px solid var(--marigold);
+  border-radius: 12px; padding: 18px 22px; margin: 28px 0;
+}
+.hn-article .answerbox .ab-head {
+  font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--marigold); margin: 0 0 8px;
+}
+.hn-article .answerbox p:last-child { margin-bottom: 0; }
+.hn-article .sources {
+  font-family: 'Inter', sans-serif; border-top: 1px solid var(--rule); margin-top: 2.6rem; padding-top: 18px;
+}
+.hn-article .sources h4 {
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft); margin: 0 0 10px;
+}
+.hn-article .sources ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+.hn-article .sources li { margin: 0 0 6px; }
+.hn-article .sources a { color: var(--forest); }
 
 @media (max-width: 540px) {
   .hn-article .grid100 { grid-template-columns: repeat(10, 1fr); }

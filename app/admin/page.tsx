@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useRef, ChangeEvent, DragEvent, KeyboardEvent } from 'react'
 import type { Blog } from '@/lib/supabase'
-import { BlogBuilder } from './BlogBuilder'
+import { BlogBuilder, type BlogFormData } from './BlogBuilder'
 
 // ─── Design tokens (always light / cream — no dark mode in admin) ────────────
 const c = {
@@ -38,23 +38,6 @@ const c = {
   divider:         '#e8e3d8',
   shadow:          '0 1px 3px rgba(0,0,0,0.07)',
   shadowMd:        '0 2px 14px rgba(0,0,0,0.09)',
-}
-
-const inp: React.CSSProperties = {
-  width: '100%', padding: '10px 14px', borderRadius: 8,
-  border: `1.5px solid ${c.inputBorder}`, background: c.inputBg,
-  color: c.text, fontSize: 14, outline: 'none', boxSizing: 'border-box',
-  fontFamily: 'inherit', transition: 'border-color 0.15s',
-}
-const lbl: React.CSSProperties = {
-  color: c.muted, fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 6,
-}
-
-function onFocusIn(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) {
-  e.currentTarget.style.borderColor = c.inputFocus
-}
-function onFocusOut(e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) {
-  e.currentTarget.style.borderColor = c.inputBorder
 }
 
 // ─── Image uploader ──────────────────────────────────────────────────────────
@@ -129,11 +112,6 @@ function ImageUploader({ value, onChange }: { value: string; onChange: (v: strin
 }
 
 // ─── Blog form ───────────────────────────────────────────────────────────────
-type BlogFormData = {
-  title: string; excerpt: string; content: string; cover_image: string
-  published: boolean; meta_title: string; meta_description: string
-}
-
 const emptyForm: BlogFormData = {
   title: '', excerpt: '', content: '', cover_image: '',
   published: false, meta_title: '', meta_description: '',
@@ -151,100 +129,19 @@ function BlogForm({ initial, onSave, onCancel, saving }: {
       meta_description: initial.meta_description ?? '',
     } : emptyForm
   )
-  const set = <K extends keyof BlogFormData>(k: K, v: BlogFormData[K]) =>
-    setForm(f => ({ ...f, [k]: v }))
-  const canSave = form.title.trim() && !saving
+  const update = (patch: Partial<BlogFormData>) => setForm(f => ({ ...f, ...patch }))
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-
-      {/* ── Blog content card ── */}
-      <div style={{ background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 16, padding: '28px 28px 24px', boxShadow: c.shadow }}>
-        <h2 style={{ color: c.text, fontSize: 17, fontWeight: 700, margin: '0 0 22px' }}>Blog content</h2>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div>
-            <label style={lbl}>Title *</label>
-            <input style={inp} value={form.title} onFocus={onFocusIn} onBlur={onFocusOut}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => set('title', e.target.value)}
-              placeholder="Enter blog title…" />
-          </div>
-
-          <div>
-            <label style={lbl}>Excerpt</label>
-            <textarea rows={3} value={form.excerpt} onFocus={onFocusIn} onBlur={onFocusOut}
-              onChange={(e: ChangeEvent<HTMLTextAreaElement>) => set('excerpt', e.target.value)}
-              placeholder="Short summary shown on blog cards…"
-              style={{ ...inp, resize: 'vertical', lineHeight: 1.6 }} />
-          </div>
-
-          <div>
-            <label style={lbl}>Content</label>
-            <BlogBuilder value={form.content} onChange={v => set('content', v)} />
-          </div>
-
-          <div>
-            <label style={lbl}>Images</label>
-            <p style={{ color: c.subtle, fontSize: 12, margin: '0 0 10px' }}>
-              First image appears on blog cards.
-            </p>
-            <ImageUploader value={form.cover_image} onChange={v => set('cover_image', v)} />
-          </div>
-        </div>
-      </div>
-
-      {/* ── SEO card ── */}
-      <div style={{ background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 16, padding: '28px 28px 24px', boxShadow: c.shadow }}>
-        <h2 style={{ color: c.text, fontSize: 17, fontWeight: 700, margin: '0 0 22px' }}>SEO</h2>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <div>
-            <label style={lbl}>Meta title</label>
-            <input style={inp} value={form.meta_title} onFocus={onFocusIn} onBlur={onFocusOut}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => set('meta_title', e.target.value)}
-              placeholder="Defaults to blog title" />
-          </div>
-
-          <div>
-            <label style={lbl}>Meta description</label>
-            <textarea rows={3} value={form.meta_description} onFocus={onFocusIn} onBlur={onFocusOut}
-              onChange={(e: ChangeEvent<HTMLTextAreaElement>) => set('meta_description', e.target.value)}
-              placeholder="Defaults to excerpt"
-              style={{ ...inp, resize: 'vertical', lineHeight: 1.6 }} />
-          </div>
-
-          <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', userSelect: 'none' }}>
-            <input type="checkbox" checked={form.published}
-              onChange={(e: ChangeEvent<HTMLInputElement>) => set('published', e.target.checked)}
-              style={{ width: 17, height: 17, accentColor: c.green, cursor: 'pointer' }} />
-            <span style={{ color: c.text, fontSize: 14 }}>Publish (visible on /blog)</span>
-          </label>
-        </div>
-      </div>
-
-      {/* ── Actions ── */}
-      <div style={{ display: 'flex', gap: 12, paddingBottom: 40 }}>
-        <button onClick={onCancel}
-          style={{
-            padding: '12px 24px', borderRadius: 10, border: `1.5px solid ${c.btnGhostBorder}`,
-            background: 'transparent', color: c.btnGhostText, fontWeight: 600,
-            fontSize: 14, cursor: 'pointer',
-          }}>
-          Cancel
-        </button>
-        <button onClick={() => onSave(form)} disabled={!canSave}
-          style={{
-            padding: '12px 28px', borderRadius: 10, border: 'none',
-            background: canSave ? c.btnPrimary : '#ccc',
-            color: c.btnPrimaryText, fontWeight: 700, fontSize: 14,
-            cursor: canSave ? 'pointer' : 'not-allowed',
-            transition: 'background 0.15s',
-          }}
-          onMouseEnter={e => { if (canSave) e.currentTarget.style.background = c.btnPrimaryHover }}
-          onMouseLeave={e => { if (canSave) e.currentTarget.style.background = c.btnPrimary }}>
-          {saving ? 'Saving…' : (initial?.id ? 'Update blog' : 'Create blog')}
-        </button>
-      </div>
+    <div style={{ paddingBottom: 40 }}>
+      <BlogBuilder
+        form={form}
+        onChange={update}
+        onSave={() => onSave(form)}
+        onCancel={onCancel}
+        saving={saving}
+        isUpdate={!!initial?.id}
+        cover={<ImageUploader value={form.cover_image} onChange={v => update({ cover_image: v })} />}
+      />
     </div>
   )
 }
@@ -569,7 +466,7 @@ export default function AdminPage() {
       </header>
 
       {/* Main */}
-      <main style={{ maxWidth: 1000, margin: '0 auto', padding: '40px 24px 80px' }}>
+      <main style={{ maxWidth: view === 'list' ? 1000 : 1600, margin: '0 auto', padding: view === 'list' ? '40px 24px 80px' : '24px 24px 40px' }}>
 
         {/* ── Form views ── */}
         {(view === 'new' || view === 'edit') && (

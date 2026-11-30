@@ -1,5 +1,5 @@
 'use client'
-import { useState, useRef } from 'react'
+import { useState, useRef, type ReactNode } from 'react'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface StatItem { fig: string; lab: string }
@@ -20,6 +20,12 @@ interface Block {
 interface Meta {
   category: string; date: string; read: string
   title: string; stand: string; author: string; role: string; contents: boolean
+  answer?: string; sources?: string
+}
+
+export type BlogFormData = {
+  title: string; excerpt: string; content: string; cover_image: string
+  published: boolean; meta_title: string; meta_description: string
 }
 
 // ─── ID util ──────────────────────────────────────────────────────────────────
@@ -28,7 +34,17 @@ const nid = () => 'b' + (++_uid)
 
 // ─── HTML helpers ─────────────────────────────────────────────────────────────
 function esc(s: unknown) {
-  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+function countWords(s?: string) {
+  return (s || '').trim().split(/\s+/).filter(Boolean).length
+}
+// One source per line: Title | https://link | Publisher | Year
+function parseSources(s?: string) {
+  return (s || '').split('\n').map(line => {
+    const [title = '', url = '', publisher = '', year = ''] = line.split('|').map(p => p.trim())
+    return { title, url, publisher, year }
+  }).filter(src => src.title && /^https?:\/\//i.test(src.url))
 }
 function bold(s: string) {
   return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
@@ -77,12 +93,18 @@ function buildArticleHTML(meta: Meta, blocks: Block[]): string {
   let out = `<header class="post-head"><p class="eyebrow"><span>${esc(meta.category)}</span><span class="dot"></span><span class="muted">${esc(meta.date)}</span><span class="dot"></span><span class="muted">${esc(meta.read)}</span></p><h1>${esc(meta.title)}</h1>`
   if (meta.stand) out += `<p class="standfirst">${esc(meta.stand)}</p>`
   out += `<div class="byline"><div class="avatar">${esc((meta.author || '?')[0]?.toUpperCase() ?? '?')}</div><div><div class="who">${esc(meta.author)}</div><div class="role">${esc(meta.role)}</div></div></div></header>`
+  if (meta.answer?.trim()) out += `<aside class="answerbox"><p class="ab-head">Quick answer</p>${paras(meta.answer)}</aside>`
   if (meta.contents && headings.length >= 2) {
     let li = ''; let n = 0
     blocks.forEach(b => { if (b.type === 'heading') { n++; li += `<li><a href="#sec-${n}"><span class="n">${n}</span> ${esc(b.text)}</a></li>` } })
     out += `<nav class="contents"><h4>In this guide</h4><ol>${li}</ol></nav>`
   }
   blocks.forEach(b => { out += '\n' + blockToHTML(b, hr) })
+  const sources = parseSources(meta.sources)
+  if (sources.length) {
+    const li = sources.map(src => `<li><a href="${esc(src.url)}" target="_blank" rel="noopener nofollow">${esc(src.title)}</a>${[src.publisher, src.year].filter(Boolean).length ? ` <span class="src-meta">${esc([src.publisher, src.year].filter(Boolean).join(', '))}</span>` : ''}</li>`).join('')
+    out += `\n<section class="sources"><h4>Sources</h4><ol>${li}</ol></section>`
+  }
   return `<div class="hn-article">\n${out}\n</div>`
 }
 
@@ -159,6 +181,14 @@ body{margin:0;background:#F4EEE2;padding:clamp(16px,4vw,36px)}
 .hn-article .ctabox h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(1.5rem,3.5vw,2.1rem);line-height:1.12;margin:0 0 14px;color:var(--paper)}
 .hn-article .ctabox p{font-size:1.05rem;color:#CFD6C2;margin:0 0 22px;line-height:1.55}
 .hn-article .ctabox .fc-btn{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;background:var(--marigold);color:#241a06;border-radius:999px;padding:12px 22px;display:inline-block}
+.hn-article .answerbox{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--marigold);border-radius:12px;padding:18px 22px;margin:28px 0}
+.hn-article .answerbox .ab-head{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--marigold);margin:0 0 8px}
+.hn-article .answerbox p:last-child{margin-bottom:0}
+.hn-article .sources{font-family:'Inter',sans-serif;border-top:1px solid var(--rule);margin-top:2.6rem;padding-top:18px}
+.hn-article .sources h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px}
+.hn-article .sources ol{margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+.hn-article .sources li{margin:0 0 6px}
+.hn-article .sources a{color:var(--forest)}
 @media(max-width:540px){.hn-article .grid100{grid-template-columns:repeat(10,1fr)}.hn-article .lead::first-letter{font-size:2.8em}}`
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -197,24 +227,25 @@ const ADD_BLOCKS: { type: BlockType; label: string }[] = [
 ]
 
 // ─── Shared sub-components ────────────────────────────────────────────────────
-function Fld({ label, value, onChange, rows, type }: {
+function Fld({ label, value, onChange, rows, type, placeholder, mono }: {
   label: string; value: string; onChange: (v: string) => void
-  rows?: number; type?: string
+  rows?: number; type?: string; placeholder?: string; mono?: boolean
 }) {
   const base = {
-    width: '100%', padding: '7px 10px', borderRadius: 7,
+    width: '100%', padding: '10px 14px', borderRadius: 9,
     border: `1px solid ${S.rule}`, background: S.white,
-    color: S.ink, fontSize: 13, fontFamily: 'inherit',
-    lineHeight: '1.45', boxSizing: 'border-box' as const, outline: 'none',
+    color: S.ink, fontSize: mono ? 13 : 15,
+    fontFamily: mono ? 'ui-monospace, Consolas, monospace' : 'inherit',
+    lineHeight: '1.5', boxSizing: 'border-box' as const, outline: 'none',
   }
   return (
-    <label style={{ display: 'block', marginBottom: 9 }}>
-      <span style={{ display: 'block', fontSize: 11, fontWeight: 600, color: S.inkSoft, marginBottom: 4, letterSpacing: '.02em' }}>
+    <label style={{ display: 'block', marginBottom: 14 }}>
+      <span style={{ display: 'block', fontSize: 13, fontWeight: 500, color: S.ink, marginBottom: 6 }}>
         {label}
       </span>
       {rows
-        ? <textarea rows={rows} value={value} onChange={e => onChange(e.target.value)} style={{ ...base, resize: 'vertical' }} />
-        : <input type={type || 'text'} value={value} onChange={e => onChange(e.target.value)} style={base} />
+        ? <textarea rows={rows} value={value} placeholder={placeholder} onChange={e => onChange(e.target.value)} style={{ ...base, resize: 'vertical' }} />
+        : <input type={type || 'text'} value={value} placeholder={placeholder} onChange={e => onChange(e.target.value)} style={base} />
       }
     </label>
   )
@@ -323,26 +354,126 @@ function BlockCard({ block, idx, total, onUpdate, onMove, onRemove }: {
   )
 }
 
-// ─── Inner builder UI ─────────────────────────────────────────────────────────
-function BuilderUI({ onChange, onCancel, initialMeta, initialBlocks }: {
-  onChange: (html: string) => void
-  onCancel?: () => void
-  initialMeta?: Meta
-  initialBlocks?: Block[]
+// ─── Pre-publish checklist ────────────────────────────────────────────────────
+function blockText(b: Block) {
+  return [b.text, b.body, b.fig, b.lab, b.title, b.sub, b.heading, ...(b.items || []).flatMap(it => [it.fig, it.lab])]
+    .filter(Boolean).join(' ')
+}
+
+function estimateReadTime(meta: Meta, blocks: Block[]) {
+  const words = countWords([meta.title, meta.stand, meta.answer, ...blocks.map(blockText)].join(' '))
+  return `${Math.max(1, Math.round(words / 200))} min read`
+}
+
+function buildChecklist(meta: Meta, blocks: Block[], form: BlogFormData) {
+  const answerWords = countWords(meta.answer)
+
+  const isFaqHeading = (b: Block) => b.type === 'heading' && /\bfaqs?\b|frequently asked/i.test(b.text || '')
+  const faqIdx = blocks.findIndex(isFaqHeading)
+  let faqCount = 0
+  if (faqIdx !== -1) {
+    const rest = blocks.slice(faqIdx + 1)
+    const end = rest.findIndex(b => b.type === 'heading')
+    faqCount = (end === -1 ? rest : rest.slice(0, end))
+      .filter(b => b.type === 'text' && /\?\s*$/.test((b.body || '').split('\n')[0].replace(/\*\*/g, '')))
+      .length
+  }
+
+  const questionHeadings = blocks.filter(b => b.type === 'heading' && !isFaqHeading(b) && /\?\s*$/.test(b.text || '')).length
+
+  const allText = [meta.stand, meta.answer, ...blocks.map(blockText)].join(' ')
+  const hasStats = blocks.some(b => b.type === 'statstrip' || b.type === 'bigstat' || b.type === 'compare')
+    || /\d+(\.\d+)?\s?%|\b(research|study|survey|report|data)\s+(shows|found|says|suggests)\b/i.test(allText)
+  const sourceCount = parseSources(meta.sources).length
+
+  const metaTitle = (form.meta_title || meta.title).trim().length
+  const metaDesc = (form.meta_description || meta.stand).trim().length
+
+  return [
+    {
+      ok: answerWords >= 40 && answerWords <= 60,
+      label: 'Quick answer of 40–60 words',
+      hint: answerWords ? `Now ${answerWords} words.` : 'Add a quick answer that answers the title question directly.',
+    },
+    {
+      ok: faqCount >= 5 && faqCount <= 8,
+      label: 'FAQ with 5–8 questions',
+      hint: `Found ${faqCount}. Add a "Frequently Asked Questions" heading, then one paragraph per question: the question on the first line, a one-sentence direct answer below it.`,
+    },
+    {
+      ok: questionHeadings >= 2,
+      label: 'At least 2 main headings phrased the way people ask',
+      hint: `Found ${questionHeadings}. For example: "How much should a small business spend on Meta Ads?" with the answer in its first sentence.`,
+    },
+    {
+      ok: !hasStats || sourceCount > 0,
+      label: 'Every statistic or "research shows" has a real source',
+      hint: 'This post has numbers or research claims. Add where they came from in Sources.',
+    },
+    {
+      ok: metaTitle > 0 && metaTitle <= 60 && metaDesc >= 140 && metaDesc <= 160,
+      label: 'Meta title up to 60 and description 140–160 characters',
+      hint: `Now ${metaTitle} and ${metaDesc}.`,
+    },
+  ]
+}
+
+// ─── Layout helpers ───────────────────────────────────────────────────────────
+const sectionHead = {
+  fontSize: 12, fontWeight: 600, letterSpacing: '.16em', textTransform: 'uppercase' as const,
+  color: S.inkSoft, margin: '0 0 14px',
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div style={{ background: '#fafaf8', border: `1px solid ${S.rule}`, borderRadius: 14, padding: '18px 20px 6px', marginBottom: 20 }}>
+      <div style={sectionHead}>{title}</div>
+      {children}
+    </div>
+  )
+}
+
+const DEFAULT_META: Meta = {
+  category: 'Guide', date: '', read: '5 min read',
+  title: '', stand: '', author: 'Hasnane', role: 'Social Media Marketer', contents: true,
+  answer: '', sources: '',
+}
+
+// ─── Public component ─────────────────────────────────────────────────────────
+export function BlogBuilder({ form, onChange, onSave, onCancel, saving, isUpdate, cover }: {
+  form: BlogFormData
+  onChange: (patch: Partial<BlogFormData>) => void
+  onSave: () => void
+  onCancel: () => void
+  saving: boolean
+  isUpdate: boolean
+  cover: ReactNode
 }) {
-  const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
-  const [meta, setMeta] = useState<Meta>(initialMeta ?? {
-    category: 'Guide', date: today, read: '5 min read',
-    title: '', stand: '', author: 'Hasnane', role: 'Social Media Marketer', contents: true,
+  const [init] = useState(() => {
+    const saved = parseBuilderState(form.content)
+    if (saved) {
+      _uid = Math.max(_uid, ...saved.blocks.map(b => Number(b.id.slice(1)) || 0))
+      return { meta: { ...DEFAULT_META, ...saved.meta }, blocks: saved.blocks, lost: false }
+    }
+    const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+    const legacyText = form.content.trim() && !form.content.includes('hn-article') ? form.content : ''
+    return {
+      meta: { ...DEFAULT_META, date: today, title: form.title, stand: form.excerpt },
+      blocks: legacyText ? [{ id: nid(), type: 'text' as const, body: legacyText, lead: false }] : [],
+      lost: form.content.includes('hn-article'),
+    }
   })
-  const [blocks, setBlocks] = useState<Block[]>(initialBlocks ?? [])
+  const [meta, setMeta] = useState<Meta>(init.meta)
+  const [blocks, setBlocks] = useState<Block[]>(init.blocks)
   const [showMeta, setShowMeta] = useState(true)
   const metaRef = useRef(meta)
   const blocksRef = useRef(blocks)
   metaRef.current = meta
   blocksRef.current = blocks
 
-  function emit(m: Meta, bs: Block[]) { onChange(buildArticleHTMLWithState(m, bs)) }
+  function emit(m: Meta, bs: Block[]) {
+    onChange({ content: buildArticleHTMLWithState(m, bs), title: m.title, excerpt: m.stand })
+  }
 
   function updateMeta(patch: Partial<Meta>) {
     const next = { ...metaRef.current, ...patch }
@@ -363,70 +494,87 @@ function BuilderUI({ onChange, onCancel, initialMeta, initialBlocks }: {
     const bs = [...blocksRef.current]; bs[idx] = b; updateBlocks(bs)
   }
 
+  const checks = buildChecklist(meta, blocks, form)
+  const passed = checks.filter(ch => ch.ok).length
+  const canSave = !!form.title.trim() && !saving
+  const saveLabel = saving ? 'Saving…' : !form.published ? 'Save draft' : isUpdate ? 'Update post' : 'Publish post'
+
   const previewSrc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${PREVIEW_CSS}</style></head><body>${buildArticleHTML(meta, blocks)}</body></html>`
 
   return (
-    <div style={{ border: `1px solid ${S.rule}`, borderRadius: 11, overflow: 'hidden' }}>
+    <div style={{ border: `1px solid ${S.rule}`, borderRadius: 16, overflow: 'hidden', boxShadow: '0 2px 14px rgba(0,0,0,0.09)' }}>
 
       {/* Top bar */}
-      <div style={{ background: S.forestDeep, padding: '10px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ color: S.paper, fontWeight: 600, fontSize: 13 }}>Blog Builder</span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ color: '#A9B39C', fontSize: 11 }}>Preview updates as you type</span>
-          {onCancel && (
-            <button type="button" onClick={onCancel} style={{
-              fontSize: 12, fontWeight: 600, color: S.paper, background: 'rgba(255,255,255,0.12)',
-              border: '1px solid rgba(255,255,255,0.2)', borderRadius: 6, padding: '4px 10px',
-              cursor: 'pointer', fontFamily: 'inherit',
-            }}>
-              ← Cancel
-            </button>
-          )}
+      <div style={{ background: S.forestDeep, padding: '14px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <span style={{ color: S.paper, fontWeight: 700, fontSize: 20 }}>Blog Builder</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <span style={{ color: '#A9B39C', fontSize: 13 }}>Preview updates as you type</span>
+          <button type="button" onClick={onCancel} style={{
+            fontSize: 15, fontWeight: 500, color: S.paper, background: 'transparent',
+            border: '1px solid rgba(255,255,255,0.3)', borderRadius: 9, padding: '8px 16px',
+            cursor: 'pointer', fontFamily: 'inherit',
+          }}>
+            ← Cancel
+          </button>
         </div>
       </div>
 
       {/* Split panel */}
-      <div style={{ display: 'flex', height: 660 }}>
+      <div style={{ display: 'flex', height: 'calc(100vh - 200px)', minHeight: 620 }}>
 
         {/* Left: controls */}
-        <div style={{ width: 370, flexShrink: 0, overflowY: 'auto', padding: 14, borderRight: `1px solid ${S.rule}`, background: S.paper }}>
+        <div style={{ width: 460, flexShrink: 0, overflowY: 'auto', padding: '20px 22px', borderRight: `1px solid ${S.rule}`, background: S.paper }}>
 
-          {/* Post header section */}
+          {init.lost && (
+            <div style={{
+              background: '#fef9ec', border: '1px solid #f5d88a', borderRadius: 10,
+              padding: '10px 14px', marginBottom: 16, fontSize: 13, color: '#855a12', lineHeight: 1.5,
+            }}>
+              <strong>Note:</strong> The saved block data for this post couldn&apos;t be recovered, so the content would need rebuilding. Click <strong>← Cancel</strong> to leave without changing anything.
+            </div>
+          )}
+
+          {/* Post header */}
           <button type="button" onClick={() => setShowMeta(v => !v)} style={{
-            width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '4px 0 10px',
+            width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '4px 0 12px',
             display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'inherit',
           }}>
-            <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.12em', textTransform: 'uppercase', color: S.inkSoft }}>Post Header</span>
-            <span style={{ fontSize: 11, color: S.inkSoft }}>{showMeta ? '▲' : '▼'}</span>
+            <span style={{ ...sectionHead, margin: 0 }}>Post Header</span>
+            <span style={{ fontSize: 12, color: S.inkSoft }}>{showMeta ? '▲' : '▼'}</span>
           </button>
 
           {showMeta && (
-            <div style={{ background: '#fafaf8', border: `1px solid ${S.rule}`, borderRadius: 10, padding: '12px 14px', marginBottom: 14 }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }}>
+            <div style={{ background: '#fafaf8', border: `1px solid ${S.rule}`, borderRadius: 14, padding: '18px 20px 6px', marginBottom: 22 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
                 <Fld label="Category" value={meta.category} onChange={v => updateMeta({ category: v })} />
                 <Fld label="Date" value={meta.date} onChange={v => updateMeta({ date: v })} />
                 <Fld label="Read time" value={meta.read} onChange={v => updateMeta({ read: v })} />
               </div>
+              <button type="button" onClick={() => updateMeta({ read: estimateReadTime(metaRef.current, blocksRef.current) })} style={{
+                background: 'none', border: 'none', padding: 0, margin: '-4px 0 16px', cursor: 'pointer',
+                color: S.forest, fontSize: 14, textDecoration: 'underline', fontFamily: 'inherit',
+              }}>
+                Estimate read time from content
+              </button>
               <Fld label="Article title (h1 in the post)" value={meta.title} onChange={v => updateMeta({ title: v })} rows={2} />
-              <Fld label="Standfirst / intro summary" value={meta.stand} onChange={v => updateMeta({ stand: v })} rows={3} />
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <Fld label="Standfirst / intro summary" value={meta.stand} onChange={v => updateMeta({ stand: v })} rows={3}
+                placeholder="Also used on blog cards and in Google results" />
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 <Fld label="Author name" value={meta.author} onChange={v => updateMeta({ author: v })} />
                 <Fld label="Author tagline" value={meta.role} onChange={v => updateMeta({ role: v })} />
               </div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: S.inkSoft, cursor: 'pointer' }}>
-                <input type="checkbox" checked={meta.contents} onChange={e => updateMeta({ contents: e.target.checked })} style={{ accentColor: S.marigold }} />
+              <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: S.ink, cursor: 'pointer', marginBottom: 14 }}>
+                <input type="checkbox" checked={meta.contents} onChange={e => updateMeta({ contents: e.target.checked })} style={{ accentColor: S.marigold, width: 16, height: 16 }} />
                 Show &ldquo;In this guide&rdquo; list (needs 2+ headings)
               </label>
             </div>
           )}
 
           {/* Content blocks */}
-          <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '.12em', textTransform: 'uppercase', color: S.inkSoft, marginBottom: 10 }}>
-            Content Blocks
-          </div>
+          <div style={sectionHead}>Content Blocks</div>
 
           {blocks.length === 0 && (
-            <div style={{ border: `2px dashed ${S.rule}`, borderRadius: 10, padding: '24px 16px', textAlign: 'center', color: S.inkSoft, fontSize: 13, marginBottom: 12 }}>
+            <div style={{ border: `2px dashed ${S.rule}`, borderRadius: 12, padding: '26px 16px', textAlign: 'center', color: S.inkSoft, fontSize: 15, marginBottom: 12 }}>
               Add your first block below
             </div>
           )}
@@ -439,17 +587,68 @@ function BuilderUI({ onChange, onCancel, initialMeta, initialBlocks }: {
             />
           ))}
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, paddingTop: 4 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: '4px 0 24px' }}>
             {ADD_BLOCKS.map(({ type, label }) => (
               <button key={type} type="button" onClick={() => addBlock(type)} style={{
-                fontSize: 12, fontWeight: 500, color: S.forest, background: S.paper2,
-                border: `1px dashed ${S.rule}`, borderRadius: 999, padding: '7px 12px',
+                fontSize: 13, fontWeight: 500, color: S.forest, background: S.paper2,
+                border: `1px dashed ${S.rule}`, borderRadius: 999, padding: '8px 14px',
                 cursor: 'pointer', fontFamily: 'inherit',
               }}>
                 {label}
               </button>
             ))}
           </div>
+
+          <Section title="Answers & Trust">
+            <Fld label={`Quick answer (40–60 words, now ${countWords(meta.answer)})`} value={meta.answer || ''}
+              onChange={v => updateMeta({ answer: v })} rows={4}
+              placeholder="Answer the title question directly in the first sentence. Shown in a box at the top; AI tools quote it." />
+            <Fld label="Sources (one per line: Title | https://link | Publisher | Year)" value={meta.sources || ''}
+              onChange={v => updateMeta({ sources: v })} rows={3} mono
+              placeholder="Social Media Benchmark Report | https://... | Hootsuite | 2026" />
+          </Section>
+
+          <Section title={`Before you publish (${passed}/${checks.length})`}>
+            {checks.map(ch => (
+              <div key={ch.label} style={{ display: 'flex', gap: 10, marginBottom: 12 }}>
+                <span style={{ color: ch.ok ? S.forest : '#9a5a12', fontWeight: 700, fontSize: 15, lineHeight: '22px', width: 12, flexShrink: 0 }}>
+                  {ch.ok ? '✓' : '!'}
+                </span>
+                <div>
+                  <div style={{ fontSize: 15, fontWeight: 600, lineHeight: '22px', color: ch.ok ? S.forest : '#9a5a12' }}>{ch.label}</div>
+                  {!ch.ok && <div style={{ fontSize: 14, lineHeight: 1.6, color: S.inkSoft, marginTop: 2 }}>{ch.hint}</div>}
+                </div>
+              </div>
+            ))}
+            <p style={{ fontSize: 13, color: S.inkSoft, margin: '0 0 14px' }}>These are reminders; you can still publish.</p>
+          </Section>
+
+          <Section title="Cover image">
+            <div style={{ marginBottom: 14 }}>{cover}</div>
+          </Section>
+
+          <Section title="SEO & Publish">
+            <Fld label={`Meta title (max 60, now ${form.meta_title.length})`} value={form.meta_title}
+              onChange={v => onChange({ meta_title: v })} placeholder="Defaults to the article title" />
+            <Fld label={`Meta description (140–160, now ${form.meta_description.length})`} value={form.meta_description}
+              onChange={v => onChange({ meta_description: v })} rows={3} placeholder="Defaults to the standfirst" />
+            <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 15, color: S.ink, cursor: 'pointer', marginBottom: 14 }}>
+              <input type="checkbox" checked={form.published} onChange={e => onChange({ published: e.target.checked })}
+                style={{ width: 16, height: 16, accentColor: S.forest }} />
+              Publish (visible on /blog)
+            </label>
+          </Section>
+
+          {!form.title.trim() && (
+            <p style={{ fontSize: 13, color: S.inkSoft, margin: '0 0 10px' }}>Add an article title to save.</p>
+          )}
+          <button type="button" onClick={onSave} disabled={!canSave} style={{
+            width: '100%', padding: '16px', borderRadius: 10, border: 'none',
+            background: canSave ? '#2c5a2e' : '#bbb', color: S.white,
+            fontWeight: 700, fontSize: 17, cursor: canSave ? 'pointer' : 'not-allowed', fontFamily: 'inherit',
+          }}>
+            {saveLabel}
+          </button>
         </div>
 
         {/* Right: live preview */}
@@ -457,56 +656,6 @@ function BuilderUI({ onChange, onCancel, initialMeta, initialBlocks }: {
           <iframe srcDoc={previewSrc} title="Blog preview" style={{ width: '100%', height: '100%', border: 0, display: 'block' }} />
         </div>
       </div>
-    </div>
-  )
-}
-
-// ─── Public component ─────────────────────────────────────────────────────────
-export function BlogBuilder({ value, onChange }: { value: string; onChange: (html: string) => void }) {
-  const [editing, setEditing] = useState(false)
-  const originalRef = useRef(value)
-  const hasExisting = value.includes('hn-article')
-
-  function handleEdit() {
-    originalRef.current = value
-    setEditing(true)
-  }
-
-  function handleCancel() {
-    onChange(originalRef.current)
-    setEditing(false)
-  }
-
-  if (hasExisting && !editing) {
-    return (
-      <div style={{ border: `1px solid ${S.rule}`, borderRadius: 11, overflow: 'hidden' }}>
-        <div style={{ background: S.paper2, padding: '11px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: 12, fontWeight: 600, color: S.inkSoft }}>This post was built with the Blog Builder</span>
-          <button type="button" onClick={handleEdit} style={{
-            fontSize: 12, fontWeight: 600, color: S.forest, background: 'none',
-            border: `1px solid ${S.rule}`, borderRadius: 6, padding: '5px 12px', cursor: 'pointer', fontFamily: 'inherit',
-          }}>
-            Edit
-          </button>
-        </div>
-        <div dangerouslySetInnerHTML={{ __html: value }}
-          style={{ padding: '24px 20px', background: S.paper, maxHeight: 420, overflowY: 'auto' }} />
-      </div>
-    )
-  }
-
-  const saved = parseBuilderState(value)
-  return (
-    <div>
-      {editing && !saved && (
-        <div style={{
-          background: '#fef9ec', border: '1px solid #f5d88a', borderRadius: 8,
-          padding: '10px 14px', marginBottom: 10, fontSize: 12, color: '#855a12', lineHeight: 1.5,
-        }}>
-          <strong>Note:</strong> The saved block data for this post couldn&apos;t be recovered — you&apos;ll need to rebuild the content from scratch. Click <strong>← Cancel</strong> in the builder header to go back without losing anything.
-        </div>
-      )}
-      <BuilderUI onChange={onChange} onCancel={editing ? handleCancel : undefined} initialMeta={saved?.meta} initialBlocks={saved?.blocks} />
     </div>
   )
 }
